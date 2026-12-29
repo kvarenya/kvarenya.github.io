@@ -1,0 +1,256 @@
+\documentclass[letterpaper,10.5pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{fontawesome5}
+\usepackage{multicol}
+\setlength{\multicolsep}{-3.0pt}
+\setlength{\columnsep}{-1pt}
+\input{glyphtounicode}
+
+%----------FONT OPTIONS----------
+% sans-serif
+% \usepackage[sfdefault]{FiraSans}
+% \usepackage[sfdefault]{roboto}
+% \usepackage[sfdefault]{noto-sans}
+% \usepackage[default]{sourcesanspro}
+
+% serif
+% \usepackage{CormorantGaramond}
+% \usepackage{charter}
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.6in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1.19in}
+\addtolength{\topmargin}{-.7in}
+\addtolength{\textheight}{1.4in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Ensure that generate pdf is machine readable/ATS parsable
+\pdfgentounicode=1
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\classesList}[4]{
+    \item\small{
+        {#1 #2 #3 #4 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & \textbf{\small #2} \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubSubheading}[2]{
+    \item
+    \begin{tabular*}{1.0\textwidth}{l@{\extracolsep{\fill}}r}
+      \textit{\small#1} & \textit{\small #2} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{1.001\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & \textbf{\small #2}\\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemi{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    {\Huge \scshape Kumar Varenya} \\ 
+    
+    \vspace{1pt}
+    
+    \small (604) 727-7638 $|$ 
+    \href{mailto:kumarvarenya85@gmail.com}{\underline{kumarvarenya85@gmail.com}} \\ 
+    
+    \vspace{2pt}
+    
+    \href{https://kvarenya.github.io/}{\underline{kvarenya.github.io}} $|$
+    \href{https://www.linkedin.com/in/kvarenya3/}{\underline{LinkedIn}} $|$
+    \href{https://github.com/kvarenya}{\underline{GitHub}} $|$
+    \href{https://orcid.org/0009-0009-7320-4796}{\underline{ORCiD}} $|$
+    Canadian Permanent Resident
+    
+    \vspace{-8pt}
+\end{center}
+
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+\begin{itemize}[leftmargin=0.15in, label={}]
+  \small{
+    \item{
+      \textbf{Languages:} C/C++, Python, Java, SQL, R, Bash, SystemVerilog, VHDL, ARM Assembly \\
+        \textbf{Perception \& Systems:} OpenCV, Eigen, Kalman Filtering, Sensor Fusion, perf, Valgrind, GDB, CMake \\
+      \textbf{Cloud \& Infrastructure:} AWS (CDK, Fargate, Bedrock, Comprehend), Docker, Kubernetes, Linux/Unix, Git \\
+      \textbf{Data \& Quant:} PostgreSQL, PostGIS, Pandas, cvxpy, scikit-learn, Matplotlib, Jupyter, QGIS \\
+      \textbf{Static Analysis \& Testing:} Clang Static Analyzer, ThreadSanitizer, GoogleTest, pytest
+    }
+  }
+\end{itemize}
+\vspace{-20pt}
+
+%-----------EXPERIENCE-----------
+% The website reads this file too. These comments never show in the PDF:
+%   %web:        blurb on the homepage card (left out, the first bullet is used)
+%   %web-title:  shorter job title for the card
+%   %web-tags:   comma-separated tags for the card
+\section{Experience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {Meta (MTIA)}{Toronto, ON}
+      {Software Engineer, Systems ML}{April 2026 -- Present}
+      %web: Compiler optimizations and high-performance kernels for running GenAI models on MTIA, in PyTorch 2 and Triton.
+      \resumeItemListStart
+        \resumeItem{Developed compiler optimizations in the PyTorch 2 / Triton lowering path for MTIA, including operator fusion passes, improving end-to-end throughput on production GenAI models}
+        \resumeItem{Authored and tuned high-performance embedding, GEMM, and attention kernels that run faster than the baseline implementations and closer to peak compute}
+        \resumeItem{Profiled inference workloads for compute utilization bottlenecks and built tooling and dashboards that cut performance debugging time}
+        \resumeItem{Partnered with AI researchers and hardware design teams to bring up 2 new model architectures on next-gen silicon, informing ISA and memory hierarchy co-design decisions}
+
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {UBC Investment Management Trust Inc.}{Vancouver, BC}
+      {Risk/Systems Engineer (UBC CS DMM: Operations Research \& Financial Engineering)}{September 2025 -- April 2026}
+      %web: Prototyped a mean-variance portfolio optimizer, and stress tests that replay the 2008 and 2020 shocks.
+      %web-title: Risk/Systems Engineer
+      \resumeItemListStart
+        \resumeItem{Prototyped a mean-variance portfolio optimizer in Python (cvxpy) with turnover and sector-exposure constraints, tested on a subset of the endowment's public-equity sleeve.}
+        \resumeItem{Built a scenario and stress-testing notebook that applied historical shocks (2008, 2020) to factor exposures, with results reviewed by the investment team.}
+
+      \resumeItemListEnd
+      
+    \resumeSubheading
+      {Amazon}{Vancouver, BC}
+      {Software Development Engineer Intern (AWS)}{May 2024 -- December 2024}
+      %web: Built an internal LLM summarization service. PII detection cut sensitive-data leaks flagged in testing from 14 to 2.
+      \resumeItemListStart
+        \resumeItem{Built an internal LLM-powered summarization service on AWS (CDK, Fargate, Bedrock), containerized with Docker and deployed to a Kubernetes-backed environment.}
+        \resumeItem{Designed prompt templates and added a PII-detection step (regex plus Amazon Comprehend) that cut sensitive-data leaks flagged in testing from 14 to 2.}
+        \resumeItem{Wrote unit and integration tests for the service and shipped feature to production ahead of team's internal launch date.}
+
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Population Data BC}{Vancouver, BC}
+      {Software Programmer}{September 2022 -- December 2025}
+      %web: ETL pipelines for health data. Cut the nightly load from about 6 hours to 2.
+      \resumeItemListStart
+        \resumeItem{Built Python and SQL ETL pipelines to clean and load administrative health datasets into PostgreSQL, cutting nightly load time from about 6 hours to 2.}
+        \resumeItem{Developed containerized microservices behind an API gateway to provide audited, access-controlled data extracts to approved researchers.}
+
+      \resumeItemListEnd
+      
+    \resumeSubheading
+      {University of British Columbia, Department of Computer Science}{Vancouver, BC}
+      {Teaching Assistant (CPSC 110, CPSC 121)}{January 2023 -- April 2024}
+      %web: Led weekly tutorials of about 30 students on functional programming and discrete math.
+      \resumeItemListStart
+        \resumeItem{Led weekly tutorials of about 30 students on functional programming and discrete math, with a focus on recursion and proof techniques.}
+        \resumeItem{Graded assignments and exams for a 300-student course and gave written feedback on proofs and program design.}
+
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Oil and Natural Gas Corporation}{New Delhi, IN}
+      {Summer Intern}{Summer 2022, Summer 2023}
+      %web: Analyzed pipeline sensor data to flag pressure anomalies that preceded past maintenance events.
+      \resumeItemListStart
+        \resumeItem{Analyzed historical pipeline sensor data in Python to flag pressure anomalies that preceded past maintenance events, and presented candidate early-warning thresholds to the engineering team.}
+        \resumeItem{Set up a database to track roughly 1,000 equipment inspection records and maintenance schedules.}
+
+      \resumeItemListEnd
+      
+  \resumeSubHeadingListEnd
+\vspace{-14pt}
+
+%-----------RESEARCH-----------
+\section{Research Experience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {Carnegie Mellon University}{Pittsburgh, PA}
+      {Undergraduate Research Assistant}{May 2025 -- July 2025}
+      %web: Investigated compositional verification for concurrent software systems. Applied static analysis to find data races.
+      %web-tags: Concurrency, Static Analysis
+      \resumeItemListStart
+         \resumeItem{Studied compositional verification techniques for concurrent programs as part of a faculty-led research project.}
+        \resumeItem{Ran static-analysis tools on open-source multithreaded C/C++ code to find candidate data races.}
+
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {UBC Pacific Laboratory of Artificial Intelligence}{Vancouver, BC}
+      {Data Engineering Research Assistant}{September 2023 -- April 2024}
+      %web: Curated Minecraft datasets for AI behavioral analysis. Built data preprocessing pipelines for ML tasks.
+      %web-tags: Data Engineering, AI
+      \resumeItemListStart
+        \resumeItem{Collected and annotated Minecraft gameplay data and built Python preprocessing pipelines to structure it for behavior-modeling research.}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+\vspace{-16pt}
+
+ %-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {University of British Columbia}{Vancouver, BC}
+      {Bachelor of Applied Science in Computer Engineering \& Honours Mathematics}{2021 -- 2026}
+  \resumeSubHeadingListEnd
+  
+ \vspace{-16pt}
+
+\end{document}

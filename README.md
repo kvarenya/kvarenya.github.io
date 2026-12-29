@@ -1,30 +1,29 @@
-## 👋 Hi there, I'm [Varenya](https://kvarenya.github.io)!
+# kvarenya.github.io
 
-I'm currently working at **[NA](...) building ...** Previously, I contributed at [...](...) & [...](...).
+My personal site: [kvarenya.github.io](https://kvarenya.github.io). Plain HTML, CSS and a little JavaScript. GitHub Actions builds it and publishes it on every push to `main`.
 
-I'm also an **Engineering** student at the **University of British Columbia**.
+## Changing things
 
-#### Companies I've worked with:
-- N/A
+| To change | Edit |
+| --- | --- |
+| Resume, CV page, job and research cards | `documents/resume.tex` |
+| Any other homepage text | `pages/index.html` |
+| Menu | `pages/_nav.html` |
+| Styles | `css/style.css` |
+| "Page not found" page | `pages/404.html` |
 
-#### Projects I'm currently building:
-- N/A
+In `resume.tex`, a `%web:` line under a job sets its homepage blurb. Those lines never show in the PDF.
 
-<details>
-<summary><b>See More Projects</b></summary>
+The Projects section is hidden. Search for "Projects" in `pages/index.html` and `pages/_nav.html` to bring it back.
 
-#### 2026
-- N/A
+## Previewing
 
-#### 2025
-- N/A
-- 🎨 [Thing](https://googl.com) - Description
+```
+python3 scripts/build.py --serve
+```
 
-#### 2024 and beyond...
-- N/A
-</details>
+Then open http://localhost:8000. The PDF link only works on the live site, because GitHub builds the PDF.
 
-</details>
+## If a build fails
 
-Feel free to reach out anytime at `kumarvarenya85@gmail.com`
-
+The live site stays as it was. The red run in the Actions tab shows what broke, including the line number for LaTeX errors.
