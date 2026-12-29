@@ -1,0 +1,50 @@
+name: Build and publish site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Install LaTeX
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq --no-install-recommends latexmk texlive-latex-extra texlive-fonts-recommended texlive-fonts-extra
+
+      - name: Build resume PDF
+        run: latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=/tmp/resume documents/resume.tex
+
+      - name: Build pages
+        run: python3 scripts/build.py
+
+      - name: Add the PDF
+        run: |
+          mkdir -p _site/documents
+          cp /tmp/resume/resume.pdf _site/documents/KumarVarenya_Resume.pdf
+          cp /tmp/resume/resume.pdf _site/documents/KumarVarenya_Resume_2026.pdf
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+      - id: deploy
+        uses: actions/deploy-pages@v5
