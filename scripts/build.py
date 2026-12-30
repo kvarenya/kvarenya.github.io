@@ -58,15 +58,23 @@ def build():
     shutil.rmtree(OUT, ignore_errors=True)
     shutil.copytree(ROOT, OUT, ignore=SKIP)
     for page in (ROOT / "pages").glob("[!_]*.html"):
-        home = "" if page.name == "index.html" else "index.html"
+        home = "" if page.name == "index.html" else "/"
         text = re.sub(r"\{\{ (.+?) \}\}", lambda m: fill(m, home), page.read_text(encoding="utf-8"))
         (OUT / page.name).write_text(text, encoding="utf-8")
     print("built", OUT)
+
+
+class Preview(http.server.SimpleHTTPRequestHandler):
+    """Finds cv.html at /cv, the way GitHub does."""
+
+    def translate_path(self, path):
+        found = pathlib.Path(super().translate_path(path))
+        return str(found if found.exists() else found.with_suffix(".html"))
 
 
 if __name__ == "__main__":
     build()
     if "--serve" in sys.argv:
         print("preview at http://localhost:8000 (Ctrl+C to stop)")
-        handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=OUT)
+        handler = functools.partial(Preview, directory=OUT)
         http.server.ThreadingHTTPServer(("localhost", 8000), handler).serve_forever()

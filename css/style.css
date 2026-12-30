@@ -370,7 +370,7 @@ nav {
 }
 
 /* "CV" glides up to become the title of the CV page */
-.about-link[href="cv.html"] h4,
+.about-link[href="cv"] h4,
 .cv-head h1 span {
   width: fit-content;
   view-transition-name: cv-title;

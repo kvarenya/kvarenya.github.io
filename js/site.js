@@ -2,6 +2,13 @@
 
 const lessMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
+// Tidy the address: /cv.html becomes /cv, and /index.html becomes /
+const canonical = document.querySelector('link[rel="canonical"]')?.href;
+if (canonical?.startsWith(`${location.origin}/`)) {
+  const tidy = canonical + location.search + location.hash;
+  if (tidy !== location.href) history.replaceState(history.state, '', tidy);
+}
+
 // Dark mode switch. The new colours spread out from the button where the browser
 // supports it. setTheme() is in pages/_head.html.
 const root = document.documentElement;
