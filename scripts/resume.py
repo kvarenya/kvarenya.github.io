@@ -2,6 +2,7 @@
 
 Understands the macros the resume uses: \\section, \\resumeSubheading,
 \\resumeProjectHeading, \\resumeItem, and the \\textbf{Label:} lines under Technical Skills.
+Also reads the %web: comments, which only affect the homepage cards. resume.tex explains them.
 Raises ValueError on anything it can't read, so a build fails rather than publishing gaps.
 """
 import html
@@ -125,10 +126,10 @@ def cards(sections, title, show):
         blurb = web.get("web") or (e["items"] or [""])[0]
         dates = re.sub(r"\b(Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]+(?= \d)", r"\1", e["dates"])
         tags = [t.strip() for t in web.get("web-tags", "").split(",") if t.strip()]
-        out.append('<div class="card%s">' % (" grid-item-hidden" if n >= show else ""))
+        out.append('<div class="card%s">' % (" card-extra" if n >= show else ""))
         out.append("<h3>%s</h3>" % web.get("web-title", e["role"]))
         out.append("<p><strong>%s</strong> • %s</p>" % (e["org"], dates))
-        out.append('<p class="card-body">%s</p>' % blurb)
+        out.append('<p>%s</p>' % blurb)
         out += ['<span class="card-tag">%s</span>' % t for t in tags]
         out.append("</div>")
     return "\n".join(out)

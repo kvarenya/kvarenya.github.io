@@ -1,15 +1,15 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/albert.woff2" as="font" type="font/woff2" crossorigin />
     <meta name="theme-color" content="#f0eee6" />
     <link rel="stylesheet" href="css/style.css" />
     <script>
-      (function () {
-        let saved = null;
-        try { saved = localStorage.getItem('theme'); } catch (e) {}
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        if (saved === 'dark' || (!saved && prefersDark)) {
-          document.documentElement.setAttribute('data-theme', 'dark');
-          document.querySelector('meta[name=theme-color]').content = '#1c1b18';
-        }
-      })();
+      // Runs before the page is drawn, so dark mode never flashes white. js/site.js uses it too.
+      function setTheme(theme) {
+        document.documentElement.dataset.theme = theme;
+        document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#1c1b18' : '#f0eee6';
+      }
+
+      let savedTheme = null;
+      try { savedTheme = localStorage.getItem('theme'); } catch (e) { /* storage is blocked */ }
+      setTheme(savedTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
     </script>
