@@ -7,7 +7,7 @@
 Pages come from pages/*.html. Files there starting with _ are shared pieces.
 Placeholders a page can use:
 
-    {{ head }}  {{ nav }}              the shared pieces
+    {{ head }}  {{ nav }}  {{ stats }}  the shared pieces
     {{ cv }}                           the whole resume as HTML
     {{ cards Experience, show 4 }}     homepage cards for one resume section
     {{ updated }}                      month the resume last changed

@@ -34,7 +34,7 @@
     </section>
 
     <section id="about">
-      <div class="container">
+      <div class="container split">
         <h2 class="section-title">About me</h2>
 
         <div class="about">
@@ -83,90 +83,114 @@
     </section>
 
     <section id="experience">
-      <div class="container">
+      <div class="container split">
         <h2 class="section-title">Experience</h2>
         <div class="cards">
           {{ cards Experience, show 4 }}
         </div>
-        <button type="button" class="btn show-more" aria-expanded="false">Show more</button>
+        <button type="button" class="show-more" aria-expanded="false">Show more</button>
       </div>
     </section>
 
     <section id="research">
-      <div class="container">
+      <div class="container split">
         <h2 class="section-title">Research</h2>
         <div class="cards">
           {{ cards Research Experience, show 2 }}
           <!-- Not on the resume, so written here -->
           <div class="card card-extra">
             <h3>Indian Delegate, Sakura Science Plan</h3>
-            <p class="card-meta"><strong>Tokyo Institute of Technology</strong><span>2020</span></p>
+            <p class="card-meta"><strong>Tokyo Institute of Technology</strong> <span>2020</span></p>
             <p>Led team developing a fiducial-marker localization model. Achieved 0.5% calibration error in V-rep.</p>
-            <span class="card-tag">Computer Vision</span>
-            <span class="card-tag">Robotics</span>
+            <p>
+              <span class="card-tag">Computer Vision</span>
+              <span class="card-tag">Robotics</span>
+            </p>
           </div>
           <div class="card card-extra">
             <h3>Indian Delegate, Sakura Science Plan</h3>
-            <p class="card-meta"><strong>Toyohashi University of Technology</strong><span>2020</span></p>
+            <p class="card-meta"><strong>Toyohashi University of Technology</strong> <span>2020</span></p>
             <p>Directed development of a multi-tasking autonomous robot. Optimized A*, Dijkstra algorithms, reducing execution time.</p>
-            <span class="card-tag">Robotics</span>
-            <span class="card-tag">Algorithms</span>
+            <p>
+              <span class="card-tag">Robotics</span>
+              <span class="card-tag">Algorithms</span>
+            </p>
           </div>
         </div>
-        <button type="button" class="btn show-more" aria-expanded="false">Show more</button>
+        <button type="button" class="show-more" aria-expanded="false">Show more</button>
       </div>
     </section>
 
-    <!-- Projects is hidden until there is a real one. To bring it back, fill in the card
-         below, remove the comment marks here, and uncomment the link in the nav.
     <section id="projects">
-      <div class="container">
+      <div class="container split">
         <h2 class="section-title">Projects</h2>
         <div class="cards">
           <div class="card">
-            <h3>Project name</h3>
-            <p>What it does and what was hard about it.</p>
-            <span class="card-tag">Stack</span>
+            <h3>HTTP server in C</h3>
+            <p class="card-meta"><strong>Personal project</strong> <span>2026</span></p>
+            <p>
+              Built to learn why servers slow down. Below, 50 requests arrive at
+              once, and each one spends 10 ms waiting on something slow, like a
+              database. The orange squares are the ones being worked on.
+            </p>
+            <div class="demo" id="demo">
+              <div class="demo-grid" id="demoGrid" aria-hidden="true"></div>
+              <p class="demo-count" id="demoCount" aria-hidden="true"></p>
+              <div class="demo-controls">
+                <label for="demoThreads" id="demoLabel">1 thread</label>
+                <input type="range" id="demoThreads" min="1" max="16" value="1" />
+                <button type="button" class="btn btn-secondary" id="demoRun">Send 50 requests</button>
+              </div>
+              <ol class="demo-results" id="demoResults" aria-label="Time to answer all 50 requests"></ol>
+            </div>
+            <p>
+              This is a simulation, slowed down 12 times. In my real benchmark, one
+              thread answered 97 requests a second and 16 threads answered 1,552.
+              <a href="https://github.com/kvarenya/http_server" target="_blank" rel="noopener">See the code</a>
+            </p>
           </div>
         </div>
       </div>
     </section>
-    -->
 
     <section id="side-quests">
-      <div class="container">
+      <div class="container split">
         <h2 class="section-title">Side quests</h2>
         <div class="cards">
           <div class="card">
             <h3>Early Contributor</h3>
-            <p class="card-meta"><strong>Able Innovations</strong><span>Since May 2018</span></p>
+            <p class="card-meta"><strong>Able Innovations</strong> <span>Since May 2018</span></p>
             <p>Worked on a robotic patient transfer technology (ALTA Platform).</p>
-            <span class="card-tag">Startup</span>
-            <span class="card-tag">MedTech</span>
+            <p>
+              <span class="card-tag">Startup</span>
+              <span class="card-tag">MedTech</span>
+            </p>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="contact">
-      <div class="container">
-        <div class="contact-box">
-          <h2 class="section-title">Let’s connect</h2>
-          <p>
-            Interested in collaboration, discussing ideas, or just want to say
-            hello? I’d love to hear from you!
-          </p>
-          <div class="btn-row">
-            <a href="mailto:kumarvarenya85@gmail.com" class="btn">Email me</a>
-            <a href="https://www.linkedin.com/in/kvarenya3/" class="btn btn-secondary" target="_blank" rel="noopener">LinkedIn</a>
-            <a href="https://github.com/kvarenya" class="btn btn-secondary" target="_blank" rel="noopener">GitHub</a>
-            <a href="https://orcid.org/0009-0009-7320-4796" class="btn btn-secondary" target="_blank" rel="noopener">ORCiD</a>
-          </div>
-          <button type="button" class="copy-email" id="copyEmail" data-email="kumarvarenya85@gmail.com">kumarvarenya85@gmail.com<span>Copy</span></button>
-        </div>
+    <section id="contact" class="contact">
+      <h2 class="section-title">Let’s connect</h2>
+      <p>
+        Interested in collaboration, discussing ideas, or just want to say
+        hello? I’d love to hear from you!
+      </p>
+      <div class="btn-row">
+        <a href="mailto:kumarvarenya85@gmail.com" class="btn">Email me</a>
+        <a href="https://www.linkedin.com/in/kvarenya3/" class="btn btn-secondary" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/kvarenya" class="btn btn-secondary" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://orcid.org/0009-0009-7320-4796" class="btn btn-secondary" target="_blank" rel="noopener">ORCiD</a>
       </div>
+      <button type="button" class="copy-email" id="copyEmail" data-email="kumarvarenya85@gmail.com">kumarvarenya85@gmail.com
+        <span>Copy</span>
+        <svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" /></svg>
+      </button>
+      {{ stats }}
     </section>
 
     <script src="js/site.js"></script>
+    <script src="js/demo.js"></script>
+    <script src="js/stats.js"></script>
   </body>
 </html>

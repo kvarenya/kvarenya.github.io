@@ -72,6 +72,11 @@ button:focus-visible {
   outline-offset: 3px;
 }
 
+::selection {
+  color: #141413;
+  background: #f0a184;
+}
+
 .container {
   max-width: var(--page-width);
   margin: 0 auto;
@@ -94,12 +99,13 @@ button:focus-visible {
   font-size: 1rem;
   font-weight: 500;
   color: white;
+  text-align: center;
   text-decoration: none;
   background: var(--button);
   border: 1px solid transparent;
   border-radius: 4px;
   cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  transition: scale 0.18s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .btn:hover {
@@ -123,6 +129,32 @@ button:focus-visible {
   gap: 1rem;
 }
 
+/* Things press in under a finger or mouse */
+
+.btn,
+.theme-toggle,
+.menu-toggle,
+.copy-email,
+.about-link,
+.show-more {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:active,
+.copy-email:active {
+  scale: 0.95;
+}
+
+.theme-toggle:active,
+.menu-toggle:active {
+  scale: 0.86;
+}
+
+.about-link:active,
+.show-more:active {
+  scale: 0.985;
+}
+
 /* Header */
 
 nav {
@@ -144,11 +176,16 @@ nav {
 }
 
 .logo {
+  white-space: nowrap;
   font-size: 1.125rem;
   font-weight: 600;
   letter-spacing: -0.02em;
   color: var(--text);
   text-decoration: none;
+}
+
+.logo-section {
+  display: none;
 }
 
 .nav-links {
@@ -164,6 +201,7 @@ nav {
   font-size: 0.9375rem;
   font-weight: 500;
   color: var(--text);
+  white-space: nowrap;
   text-decoration: none;
   transition: color 0.2s ease;
 }
@@ -199,7 +237,7 @@ nav {
   border: 1px solid var(--line);
   border-radius: 4px;
   cursor: pointer;
-  transition: border-color 0.2s ease, color 0.2s ease;
+  transition: scale 0.18s ease, opacity 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .theme-toggle:hover {
@@ -230,9 +268,9 @@ nav {
 .hero {
   display: flex;
   align-items: center;
-  min-height: 100vh; /* for browsers without svh */
-  min-height: 100svh;
-  padding-top: 5rem;
+  min-height: 74vh; /* for browsers without svh */
+  min-height: 74svh; /* lets the next section peek in */
+  padding: 8.5rem 0 3rem;
 }
 
 .hero-content {
@@ -248,12 +286,22 @@ nav {
 }
 
 .hero h1 a {
-  color: var(--orange);
   white-space: nowrap;
-  text-decoration-skip-ink: none;
-  text-decoration-thickness: 0.06em;
-  text-underline-offset: 0.15em;
+  color: var(--orange);
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 0.02em) / 100% 0.06em no-repeat;
   transition: color 0.2s ease;
+  animation: underline 0.7s cubic-bezier(0.3, 0.7, 0.2, 1) 0.3s backwards;
+}
+
+.hero h1 a:last-of-type {
+  animation-delay: 0.75s;
+}
+
+@keyframes underline {
+  from {
+    background-size: 0 0.06em;
+  }
 }
 
 .hero h1 a:hover {
@@ -308,7 +356,7 @@ nav {
   color: var(--text);
   text-decoration: none;
   border-top: 1px solid var(--line);
-  transition: color 0.2s ease;
+  transition: scale 0.18s ease, color 0.2s ease;
 }
 
 .about-link:hover {
@@ -319,6 +367,24 @@ nav {
   margin-bottom: 0.25rem;
   font-size: 1.125rem;
   font-weight: 600;
+}
+
+/* "CV" glides up to become the title of the CV page */
+.about-link[href="cv.html"] h4,
+.cv-head h1 span {
+  width: fit-content;
+  view-transition-name: cv-title;
+}
+
+::view-transition-group(cv-title) {
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+::view-transition-old(cv-title),
+::view-transition-new(cv-title) {
+  width: auto;
+  height: 100%;
 }
 
 .about-link p {
@@ -338,26 +404,28 @@ nav {
   color: var(--orange-text);
 }
 
-/* Home: jobs, research and side quests */
+/* Home: jobs, research and side quests. Dates on the left, the rest on the right. */
 
-.cards {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 2rem;
+.cards.moving {
+  overflow: clip;
 }
 
 .card {
-  padding-top: 1.25rem;
-  border-top: 2px solid var(--text);
+  display: grid;
+  grid-template-columns: 12.5rem minmax(0, 1fr);
+  gap: 0 2rem;
+  padding: 1.75rem 0;
+  border-top: 1px solid var(--line);
 }
 
-.card:only-child {
-  grid-column: 1 / -1;
+.card > * {
+  grid-column: 2;
+  max-width: 68ch;
 }
 
 .card h3 {
-  margin-bottom: 0.75rem;
-  font-size: 1.5rem;
+  margin-bottom: 0.125rem;
+  font-size: 1.375rem;
   font-weight: 600;
   letter-spacing: -0.01em;
 }
@@ -367,26 +435,36 @@ nav {
 }
 
 .card p + p {
-  margin-top: 0.75rem;
+  margin-top: 0.5rem;
 }
 
 .card-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 0.75rem;
+  display: contents;
+}
+
+.card-meta strong {
+  grid-column: 2;
+  font-weight: 500;
 }
 
 .card-meta span {
+  grid-area: 1 / 1;
+  padding-top: 0.4rem; /* sits level with the job title */
+  line-height: 1.4rem;
   color: var(--text-muted);
-  white-space: nowrap;
 }
 
 .card-tag {
   display: inline-block;
-  margin: 1rem 0.75rem 0 0;
+  margin-right: 0.75rem;
   font-size: 0.875rem;
   font-weight: 500;
   color: var(--orange-text);
+}
+
+.card p a {
+  color: var(--orange-text);
+  text-underline-offset: 0.2em;
 }
 
 .card-extra {
@@ -394,53 +472,215 @@ nav {
 }
 
 .cards.open .card-extra {
-  display: block;
+  display: grid;
 }
 
+/* The last row of the list, with a plus that turns into a minus */
 .show-more {
-  margin-top: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 1.25rem 0 1.25rem 14.5rem; /* level with the job titles */
+  font: inherit;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  color: var(--text);
+  background: none;
+  border: 0;
+  border-block: 1px solid var(--line);
+  cursor: pointer;
+  transition: scale 0.18s ease, color 0.2s ease;
 }
 
-/* Home: contact */
+.show-more[hidden] {
+  display: none;
+}
 
-.contact-box {
-  padding: clamp(3rem, 8vw, 4rem);
+.show-more:hover {
+  color: var(--orange-text);
+}
+
+.show-more::after {
+  content: "";
+  width: 1.125rem;
+  height: 1.125rem;
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
+  transition: background-size 0.25s ease, rotate 0.25s ease;
+}
+
+.show-more[aria-expanded="true"]::after {
+  rotate: 180deg;
+  background-size: 100% 2px, 2px 0;
+}
+
+@media (hover: hover) {
+  .card {
+    transition: opacity 0.2s ease;
+  }
+
+  .cards:has(.card:hover) .card:not(:hover) {
+    opacity: 0.38;
+  }
+}
+
+/* Home: the server demo. Each square is a request: waiting, being worked on, or answered. */
+
+.demo {
+  margin: 1.25rem 0;
+}
+
+.demo-grid {
+  display: grid;
+  grid-template-columns: repeat(25, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.demo-grid i {
+  aspect-ratio: 1;
+  border: 1.5px solid var(--line);
+}
+
+.demo-grid .working {
+  background: var(--orange);
+  border-color: var(--orange);
+}
+
+.demo-grid .answered {
+  background: var(--text);
+  border-color: var(--text);
+}
+
+.card .demo-count {
+  margin-top: 0.625rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+.demo-controls {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr) auto;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+.demo-controls label {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.demo-controls input {
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  appearance: none;
+  cursor: pointer;
+  background: linear-gradient(var(--line), var(--line)) center / 100% 4px no-repeat;
+}
+
+/* Browsers skip a whole rule they half understand, so these two stay separate */
+.demo-controls input::-webkit-slider-thumb {
+  width: 24px;
+  height: 24px;
+  appearance: none;
+  background: var(--orange);
+  border-radius: 4px;
+}
+
+.demo-controls input::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  background: var(--orange);
+  border: 0;
+  border-radius: 4px;
+}
+
+.demo-controls input:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.demo-controls .btn {
+  padding: 0.625rem 1.125rem;
+}
+
+.demo-results {
+  margin-top: 1rem;
+  list-style: none;
+}
+
+.demo-results li {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr) 4.5rem;
+  gap: 1rem;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+  line-height: 2;
+  color: var(--text-soft);
+}
+
+.demo-results span {
+  height: 0.75rem;
+  background: var(--text-muted);
+}
+
+.demo-results b {
+  font-weight: 500;
+  text-align: right;
+}
+
+.demo-results .latest {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.demo-results .latest span {
+  background: var(--orange);
+}
+
+/* Home: contact, a band across the whole page */
+
+.contact {
+  margin-top: clamp(3rem, 7vw, 6rem);
+  padding: clamp(3.5rem, 9vw, 7rem) max(var(--gutter), calc((100vw - var(--page-width)) / 2 + var(--gutter)));
   color: var(--contact-text);
-  text-align: center;
   background: var(--contact-bg);
   transition: background-color 0.35s ease;
 }
 
-[data-theme="dark"] .contact-box {
-  border: 1px solid var(--line);
-}
-
-.contact-box .section-title {
+.contact .section-title {
   margin-bottom: 1.5rem;
+  font-size: clamp(2.5rem, 7vw, 4rem);
+  line-height: 1.05;
 }
 
-.contact-box p {
+.contact p {
   max-width: 40ch;
-  margin: 0 auto 2rem;
+  margin-bottom: 2rem;
   font-size: 1.25rem;
+  text-wrap: balance;
   color: var(--contact-soft);
 }
 
-.contact-box .btn-row {
-  justify-content: center;
-}
-
-.contact-box .btn-secondary {
+.contact .btn-secondary {
   color: var(--contact-text);
 }
 
-.contact-box .btn-secondary:hover {
+.contact .btn-secondary:hover {
   color: var(--contact-bg);
   background: var(--contact-text);
   border-color: var(--contact-text);
 }
 
 .copy-email {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.75rem;
+  max-width: 100%;
   min-height: 44px;
   margin-top: 1.5rem;
   font: inherit;
@@ -448,18 +688,78 @@ nav {
   background: none;
   border: 0;
   cursor: pointer;
+  transition: scale 0.18s ease;
 }
 
 .copy-email span {
-  margin-left: 0.75rem;
   font-weight: 500;
   color: var(--orange);
+}
+
+/* Draws itself once the email is copied */
+.tick {
+  width: 0;
+  height: 1.25rem;
+  overflow: visible;
+  fill: none;
+  stroke: var(--orange);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+}
+
+.copied .tick {
+  width: 1.25rem;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.35s ease 0.1s;
+}
+
+/* The line about visitor stats */
+
+.stats-note,
+.contact .stats-note {
+  max-width: none;
+  margin: 3rem 0 0;
+  font-size: 0.875rem;
+}
+
+.stats-note {
+  color: var(--text-muted);
+}
+
+.stats-note a {
+  color: inherit;
+}
+
+/* Short message after a keyboard shortcut */
+
+.note {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  z-index: 2;
+  max-width: calc(100vw - 2rem);
+  padding: 0.75rem 1.25rem;
+  color: var(--bg);
+  pointer-events: none;
+  background: var(--text);
+  border-radius: 4px;
+  opacity: 0;
+  translate: -50% 1rem;
+  transition: opacity 0.2s ease, translate 0.2s ease;
+}
+
+.note.on {
+  opacity: 1;
+  translate: -50% 0;
 }
 
 /* CV and "page not found" */
 
 .page {
-  max-width: 860px;
+  max-width: calc(51rem + 2 * var(--gutter)); /* about as wide as letter paper */
   padding-top: 8rem;
   padding-bottom: 5rem;
 }
@@ -476,20 +776,49 @@ nav {
   color: var(--text-soft);
 }
 
+/* CV: a resume's layout in the site's own style */
+
+.cv-head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.25rem 2rem;
+  align-items: center;
+}
+
+.cv-head h1 {
+  font-weight: 600;
+}
+
+.cv-head h1 span {
+  display: inline-block;
+  color: var(--orange);
+}
+
 .cv-links {
   display: flex;
   flex-wrap: wrap;
   gap: 0 1.25rem;
-  margin: 0.75rem 0 1.5rem;
+  grid-row: 2;
 }
 
 .cv-links a {
-  line-height: 2.75;
+  line-height: 2.25;
   color: var(--text-soft);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
 }
 
-.cv-updated {
-  margin-top: 0.75rem;
+.cv-links a:hover {
+  color: var(--orange-text);
+}
+
+.cv-download {
+  grid-area: 1 / 2 / span 2;
+  text-align: center;
+}
+
+.cv-download p {
+  margin-top: 0.375rem;
   font-size: 0.875rem;
   color: var(--text-muted);
 }
@@ -499,49 +828,25 @@ nav {
 }
 
 .cv-section h2 {
-  padding-bottom: 0.5rem;
+  padding-bottom: 0.375rem;
   font-size: 1.5rem;
+  font-weight: 600;
   letter-spacing: -0.01em;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 2px solid var(--text);
 }
 
-.cv-item {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 0 1.5rem;
-  margin-top: 1.5rem;
-}
-
-.cv-item h3 {
-  font-size: 1.125rem;
-  line-height: 1.35;
-}
-
-.cv-dates {
-  font-size: 0.9375rem;
-  color: var(--text-muted);
-}
-
-.cv-org,
-.cv-item ul {
-  grid-column: 1 / -1;
-  color: var(--text-soft);
-}
-
-.cv-item ul {
-  margin-top: 0.5rem;
-  padding-left: 1.125rem;
-}
-
-.cv-item li {
-  margin-bottom: 0.375rem;
+.cv-skills {
+  margin-top: 1rem;
 }
 
 .cv-skills div {
   display: grid;
-  grid-template-columns: 13rem 1fr;
+  grid-template-columns: 11.75rem 1fr;
   gap: 0 1.5rem;
-  margin-top: 0.875rem;
+}
+
+.cv-skills div + div {
+  margin-top: 0.375rem;
 }
 
 .cv-skills dt {
@@ -552,9 +857,106 @@ nav {
   color: var(--text-soft);
 }
 
+.cv-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 1.5rem;
+  margin-top: 1.25rem;
+}
+
+.cv-item h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.cv-role {
+  color: var(--text-soft);
+}
+
+.cv-dates,
+.cv-place {
+  color: var(--text-muted);
+  text-align: right;
+}
+
+.cv-item ul {
+  grid-column: 1 / -1;
+  margin-top: 0.375rem;
+  padding-left: 1.125rem;
+  line-height: 1.55;
+  color: var(--text-soft);
+}
+
+.cv-item li + li {
+  margin-top: 0.25rem;
+}
+
+/* Laptops: section titles stay in view on the left */
+
+@media (min-width: 1000px) {
+  .split {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: 0 3rem;
+  }
+
+  .split > * {
+    grid-column: 2;
+  }
+
+  .split .section-title {
+    position: sticky;
+    top: 6.5rem;
+    grid-area: 1 / 1 / span 2;
+    align-self: start;
+    margin: 0;
+    font-size: 2.25rem;
+    line-height: 1.15;
+  }
+
+  .split .show-more {
+    padding-left: 13.5rem;
+  }
+
+  .split .about-links {
+    padding-left: 0;
+  }
+
+  .split .card {
+    grid-template-columns: 11.5rem minmax(0, 1fr);
+  }
+
+  .split .card:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .contact {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 3rem;
+    align-items: start;
+  }
+
+  .contact > * {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .contact .section-title {
+    grid-area: 1 / 1 / span 3;
+  }
+}
+
 /* Small laptops and tablets */
 
-@media (max-width: 900px) {
+@media screen and (max-width: 900px) {
+  .nav-container,
+  .nav-links {
+    gap: 1.125rem;
+  }
+
   .about {
     grid-template-columns: 1fr;
     gap: 5rem;
@@ -568,7 +970,7 @@ nav {
 
 /* Phones */
 
-@media (max-width: 768px) {
+@media screen and (max-width: 768px) {
   .section-title {
     margin-bottom: 1.25rem;
   }
@@ -576,6 +978,27 @@ nav {
   nav {
     padding-top: 0.5rem;
     padding-bottom: 0.5rem;
+    transition: top 0.25s ease, background-color 0.35s ease;
+  }
+
+  /* Out of the way while scrolling down, apart from a slim strip with the section name */
+  nav.away {
+    top: -4.5rem;
+  }
+
+  nav.away.named {
+    top: -1.75rem;
+  }
+
+  .away.named .logo {
+    font-size: 0.875rem;
+    translate: 0 0.875rem;
+  }
+
+  .away.named .theme-toggle,
+  .away.named .menu-toggle {
+    pointer-events: none;
+    opacity: 0;
   }
 
   .nav-container {
@@ -594,6 +1017,35 @@ nav {
     margin-left: auto;
   }
 
+  /* Your name gives way to the section being read */
+  .logo {
+    display: grid;
+    overflow: hidden;
+    line-height: 1.6;
+    transition: translate 0.25s ease, font-size 0.25s ease;
+  }
+
+  .logo > span {
+    display: block;
+    grid-area: 1 / 1;
+    transition: translate 0.3s ease, opacity 0.2s ease;
+  }
+
+  .logo-section {
+    opacity: 0;
+    translate: 0 100%;
+  }
+
+  .named:not(.open) .logo-name {
+    opacity: 0;
+    translate: 0 -100%;
+  }
+
+  .named:not(.open) .logo-section {
+    opacity: 1;
+    translate: 0 0;
+  }
+
   .theme-toggle svg {
     width: 20px;
     height: 20px;
@@ -605,6 +1057,7 @@ nav {
     place-content: center;
     margin-right: -10px;
     cursor: pointer;
+    transition: scale 0.18s ease, opacity 0.2s ease;
   }
 
   .menu-toggle span {
@@ -622,23 +1075,53 @@ nav {
     transform: translateY(-4.5px) rotate(-45deg);
   }
 
+  /* The menu fills the screen, behind the name and buttons */
+  html:has(nav.open) {
+    overflow: hidden;
+  }
+
+  nav.open {
+    border-color: transparent;
+  }
+
   .nav-links {
-    position: absolute;
-    inset: 100% 0 auto;
-    display: none;
-    padding: 0.5rem var(--gutter) 1rem;
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    flex-direction: column;
+    gap: 0.25rem;
+    align-items: flex-start;
+    justify-content: center;
+    height: 100vh; /* for browsers without dvh */
+    height: 100dvh;
+    padding: 5rem var(--gutter) 6rem;
     background: var(--bg);
-    border-bottom: 1px solid var(--line);
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.2s ease, visibility 0.2s;
   }
 
   .open .nav-links {
-    display: block;
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .nav-links li {
+    translate: 0 0.75rem;
+    transition: translate 0.3s ease;
+  }
+
+  .open .nav-links li {
+    translate: 0 0;
   }
 
   .nav-links a {
     display: block;
-    padding: 0.75rem 0;
-    font-size: 1.125rem;
+    padding: 0.375rem 0;
+    font-size: clamp(2rem, 11vw, 2.75rem);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
   }
 
   .nav-links a::after {
@@ -663,8 +1146,18 @@ nav {
   }
 
   .cards {
-    grid-template-columns: 1fr;
+    display: grid;
     gap: 1.75rem;
+  }
+
+  .card {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 1.25rem 0 0;
+    border-top: 2px solid var(--text);
+  }
+
+  .card > * {
+    grid-column: 1;
   }
 
   .card h3 {
@@ -673,22 +1166,123 @@ nav {
     line-height: 1.3;
   }
 
-  .show-more {
-    width: 100%;
-    margin-top: 1.75rem;
+  .card p + p {
+    margin-top: 0.75rem;
   }
 
-  .contact-box {
-    padding: 2rem 1.25rem;
+  .card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.75rem;
+  }
+
+  .card-meta strong {
+    font-weight: 700;
+  }
+
+  .card-meta span {
+    padding-top: 0;
+    line-height: inherit;
+    white-space: nowrap;
+  }
+
+  .show-more {
+    margin-top: 1.75rem;
+    padding-left: 0;
+    border-top: 2px solid var(--text);
+    border-bottom: 0;
+  }
+
+  .demo-grid {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 5px;
+  }
+
+  .demo-grid i {
+    aspect-ratio: 2;
+  }
+
+  .demo-controls {
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+  }
+
+  .demo-controls .btn {
+    grid-column: 1 / -1;
+  }
+
+  .demo-results li {
+    grid-template-columns: 5.5rem minmax(0, 1fr) 3.75rem;
+  }
+
+  .contact .btn-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .contact .btn {
+    padding-inline: 0.5rem;
   }
 
   .page {
     padding-top: 6rem;
   }
 
-  .cv-item,
+  .cv-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cv-download {
+    display: flex;
+    gap: 1rem;
+    grid-area: auto;
+    align-items: center;
+    margin-top: 0.75rem;
+  }
+
+  .cv-download p {
+    margin: 0;
+  }
+
   .cv-skills div {
     grid-template-columns: 1fr;
+  }
+
+  .cv-skills div + div {
+    margin-top: 0.75rem;
+  }
+
+  /* Employer, then role, then dates and place on one line */
+  .cv-item h3,
+  .cv-role {
+    grid-column: 1 / -1;
+  }
+
+  .cv-dates {
+    order: 1;
+    text-align: left;
+  }
+
+  .cv-place {
+    order: 2;
+  }
+
+  .cv-item ul {
+    order: 3;
+  }
+}
+
+/* Phones held sideways: a smaller menu, so every link fits */
+
+@media screen and (max-width: 768px) and (max-height: 480px) {
+  .nav-links {
+    gap: 0;
+    padding-block: 4rem 0.5rem;
+  }
+
+  .nav-links a {
+    padding: 0.25rem 0;
+    font-size: 1.375rem;
   }
 }
 
@@ -700,6 +1294,19 @@ nav {
   }
 }
 
+/* While the dark mode switch spreads the new colours out from its button */
+
+.theming,
+.theming * {
+  transition: none !important;
+}
+
+.theming::view-transition-old(root),
+.theming::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -707,16 +1314,39 @@ nav {
 
   * {
     transition: none !important;
+    animation: none !important;
   }
 }
 
 @media print {
   nav,
-  .btn {
+  .stats-note,
+  .cv-download {
     display: none;
   }
 
   .page {
-    padding-top: 0;
+    max-width: none;
+    padding: 0;
+    font-size: 9pt;
+    line-height: 1.4;
+  }
+
+  .cv-section {
+    padding-top: 0.75rem;
+  }
+
+  .cv-section h2 {
+    font-size: 1.35em;
+    break-after: avoid;
+  }
+
+  .cv-item {
+    margin-top: 0.5rem;
+    break-inside: avoid;
+  }
+
+  .cv-item h3 {
+    font-size: 1.1em;
   }
 }

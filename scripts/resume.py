@@ -96,7 +96,7 @@ def entry(kind, block):
 
 
 def cv(sections):
-    """The full CV."""
+    """The full CV: employer and dates on one line, role and place on the next."""
     out = []
     for s in sections:
         out.append('<section class="cv-section"><h2>%s</h2>' % s["title"])
@@ -104,15 +104,22 @@ def cv(sections):
             rows = "".join("<div><dt>%s</dt><dd>%s</dd></div>" % row for row in s["skills"])
             out.append('<dl class="cv-skills">%s</dl>' % rows)
         for e in s["entries"]:
-            where = ", ".join(x for x in (e["org"], e["place"]) if x)
-            out.append('<article class="cv-item"><h3>%s</h3><p class="cv-dates">%s</p>' % (e["role"], e["dates"]))
-            if where:
-                out.append('<p class="cv-org">%s</p>' % where)
+            lines = [("h3", "", e["org"] or e["role"]), ("p", "cv-dates", short_dates(e["dates"]))]
+            if e["org"]:  # a project has only a name and dates
+                lines += [("p", "cv-role", e["role"]), ("p", "cv-place", e["place"])]
+            out.append('<article class="cv-item">')
+            out += ['<%s%s>%s</%s>' % (tag, ' class="%s"' % name if name else "", text, tag) for tag, name, text in lines]
             if e["items"]:
                 out.append("<ul>%s</ul>" % "".join("<li>%s</li>" % i for i in e["items"]))
             out.append("</article>")
         out.append("</section>")
     return "\n".join(out)
+
+
+def short_dates(dates):
+    """April 2026 becomes Apr 2026, and Summer 2022, Summer 2023 becomes Summer 2022, 2023."""
+    dates = re.sub(r"\b(Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]+(?= \d)", r"\1", dates)
+    return re.sub(r"\b(\w+) (\d{4}), \1 (?=\d{4})", r"\1 \2, ", dates)
 
 
 def cards(sections, title, show):
@@ -124,12 +131,12 @@ def cards(sections, title, show):
     for n, e in enumerate(found[0]["entries"]):
         web = e["web"]
         blurb = web.get("web") or (e["items"] or [""])[0]
-        dates = re.sub(r"\b(Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]+(?= \d)", r"\1", e["dates"])
         tags = [t.strip() for t in web.get("web-tags", "").split(",") if t.strip()]
         out.append('<div class="card%s">' % (" card-extra" if n >= show else ""))
         out.append("<h3>%s</h3>" % web.get("web-title", e["role"]))
-        out.append('<p class="card-meta"><strong>%s</strong><span>%s</span></p>' % (e["org"], dates))
+        out.append('<p class="card-meta"><strong>%s</strong> <span>%s</span></p>' % (e["org"], short_dates(e["dates"])))
         out.append('<p>%s</p>' % blurb)
-        out += ['<span class="card-tag">%s</span>' % t for t in tags]
+        if tags:
+            out.append('<p>%s</p>' % " ".join('<span class="card-tag">%s</span>' % t for t in tags))
         out.append("</div>")
     return "\n".join(out)
