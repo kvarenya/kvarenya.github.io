@@ -1,3 +1,5 @@
+# Builds the resume PDF and the pages, then publishes the site.
+# If any step fails, nothing is published and the current site stays up.
 name: Build and publish site
 
 on:
@@ -10,27 +12,38 @@ permissions:
   pages: write
   id-token: write
 
+# A new push replaces a build that is still running
 concurrency:
   group: pages
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   publish:
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 0
+          fetch-depth: 0 # full history, to date the resume
+
+      # Reuse the last PDF unless resume.tex has changed
+      - id: pdf
+        uses: actions/cache@v6
+        with:
+          path: /tmp/resume
+          key: resume-${{ hashFiles('documents/resume.tex') }}
 
       - name: Install LaTeX
+        if: steps.pdf.outputs.cache-hit != 'true'
         run: |
           sudo apt-get update -q
-          sudo apt-get install -yq --no-install-recommends latexmk texlive-latex-extra texlive-fonts-recommended texlive-fonts-extra
+          sudo apt-get install -yq --no-install-recommends -o Acquire::Retries=3 latexmk texlive-latex-extra texlive-fonts-recommended
 
       - name: Build resume PDF
+        if: steps.pdf.outputs.cache-hit != 'true'
         run: latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=/tmp/resume documents/resume.tex
 
       - name: Build pages
@@ -40,6 +53,7 @@ jobs:
         run: |
           mkdir -p _site/documents
           cp /tmp/resume/resume.pdf _site/documents/KumarVarenya_Resume.pdf
+          # Same file at the old address, so links already shared keep working
           cp /tmp/resume/resume.pdf _site/documents/KumarVarenya_Resume_2026.pdf
 
       - uses: actions/upload-pages-artifact@v5
