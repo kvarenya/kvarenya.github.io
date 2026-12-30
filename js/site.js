@@ -44,7 +44,7 @@ copyEmail?.addEventListener('click', async () => {
     await navigator.clipboard.writeText(copyEmail.dataset.email);
     label.textContent = 'Copied';
   } catch (e) {
-    label.textContent = "Couldn't copy";
+    label.textContent = 'Couldn’t copy';
   }
   setTimeout(() => { label.textContent = 'Copy'; }, 2000);
 });

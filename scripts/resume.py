@@ -128,7 +128,7 @@ def cards(sections, title, show):
         tags = [t.strip() for t in web.get("web-tags", "").split(",") if t.strip()]
         out.append('<div class="card%s">' % (" card-extra" if n >= show else ""))
         out.append("<h3>%s</h3>" % web.get("web-title", e["role"]))
-        out.append("<p><strong>%s</strong> • %s</p>" % (e["org"], dates))
+        out.append('<p class="card-meta"><strong>%s</strong><span>%s</span></p>' % (e["org"], dates))
         out.append('<p>%s</p>' % blurb)
         out += ['<span class="card-tag">%s</span>' % t for t in tags]
         out.append("</div>")
